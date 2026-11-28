@@ -4447,3 +4447,35 @@ public:
         return LCS + extra_letters_s1 + extra_letters_s2;
     }
 };
+
+
+//tabulation
+
+
+class Solution {
+public:
+    int minSuperSeq(string &s1, string &s2) { // tabulation
+
+        int m = s1.size();
+        int n = s2.size();
+        
+        vector<vector<int>> dp(m+1, vector<int> (n+1, 0));
+        
+        //t[i][j] = scs of string s1 and s2 length  i and j  res
+        
+        for(int i=0; i<=m; i++) {
+            for(int j=0; j<=n; j++) {
+                if(i == 0 || j == 0) {
+                    dp[i][j] = i + j;
+                } else if(s1[i-1] == s2[j-1]) {
+                    dp[i][j] = 1 + dp[i-1][j-1];
+                } else {
+                    dp[i][j] = 1 + min(dp[i-1][j], 
+                                       dp[i][j-1]);
+                }
+            }
+        }
+        
+        return dp[m][n];
+    }
+};
