@@ -4408,3 +4408,42 @@ public:
         return result;
     }
 };
+
+
+// shortest common supersequence using LCS
+
+
+class Solution {
+public:
+    int minSuperSeq(string &s1, string &s2) { // tabulation
+
+        int m = s1.size();
+        int n = s2.size();
+        
+        vector<vector<int>> dp(m+1, vector<int> (n+1, 0));
+        
+        //t[i][j] = lcs of string s1 and s2 length  i and j  res
+        //using lcs
+        
+        for(int i=0; i<=m; i++) {
+            for(int j=0; j<=n; j++) {
+                if(i == 0 || j == 0) {
+                    dp[i][j] = 0;
+                } else if(s1[i-1] == s2[j-1]) {
+                    dp[i][j] = 1 + dp[i-1][j-1];
+                } else {
+                    dp[i][j] = max(dp[i-1][j], 
+                                       dp[i][j-1]);
+                }
+            }
+        }
+        
+        int LCS = dp[m][n];
+        
+        int extra_letters_s1 = m - LCS;
+        int extra_letters_s2 = n- LCS;
+        
+        
+        return LCS + extra_letters_s1 + extra_letters_s2;
+    }
+};
