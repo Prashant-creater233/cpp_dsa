@@ -4665,3 +4665,31 @@ public:
         return s.substr(sp, maxLen);
     }
 };
+
+// leetcode 1312
+
+class Solution {
+public:
+    int minInsertions(string s) { // by using blueprint   TC = O(n^2)   SC = O(n^2) 
+        int n = s.size();
+
+        vector<vector<int>> t(n, vector<int> (n, 0));  // isme hmna phele  hi sari values ko 0 kr liya so length 1 ke liya vo 0 hi hoga alag se loop lgane ki need nhi ha
+        //t[i][j] = min insertion to make s[i....j] a palindrome
+
+        //t[0][0], t[1][1]..... t[n-1][n-1] = 0
+
+        for(int L=2; L<=n; L++) {
+            for(int i=0; i<n-L+1; i++) {
+                int j = i+L-1;
+
+                if(s[i] == s[j]) {
+                    t[i][j] = t[i+1][j-1];
+                } else {
+                    t[i][j] = 1 + min(t[i][j-1], t[i+1][j]);
+                }
+            }
+        }
+
+        return t[0][n-1];
+    }
+};
