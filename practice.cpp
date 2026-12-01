@@ -4693,3 +4693,45 @@ public:
         return t[0][n-1];
     }
 };
+
+//leetcode 132 by recursion
+
+class Solution {
+public:
+    bool isPalin(string &s, int i, int j) {
+        while(i <= j) {
+            if(s[i] != s[j]) {
+                return false;
+            }
+
+            i++;
+            j--;
+        }
+
+        return true;
+    }
+
+    int solve(string &s, int i, int j) {
+        if(i >= j) {
+            return 0; //0 cuts
+        }
+
+        if(isPalin(s, i, j)) {
+            return 0; // 0 cuts as its a palindrome
+        }
+
+        int cuts = INT_MAX;
+        for(int k=i; k<=j-1; k++) {
+            int temp = 1 + solve(s, i, k) + solve(s, k+1, j);
+            cuts = min(cuts, temp);
+        }
+
+        return cuts;
+    }
+
+    int minCut(string s) {
+        int n = s.size();
+
+        return solve(s, 0, n-1);
+    }
+};
