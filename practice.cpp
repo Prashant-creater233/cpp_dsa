@@ -4735,3 +4735,51 @@ public:
         return solve(s, 0, n-1);
     }
 };
+
+//by rec + memo
+class Solution {
+public: // rec + memo
+    int t[2001][2001];
+    bool isPalin(string &s, int i, int j) {
+        while(i <= j) {
+            if(s[i] != s[j]) {
+                return false;
+            }
+
+            i++;
+            j--;
+        }
+
+        return true;
+    }
+
+    int solve(string &s, int i, int j) {
+        if(i >= j) {
+            return 0; //0 cuts
+        }
+
+        if(t[i][j] != -1) {
+            return t[i][j];
+        }
+
+        if(isPalin(s, i, j)) {
+            return t[i][j] = 0; // 0 cuts as its a palindrome
+        }
+
+        int cuts = INT_MAX;
+        for(int k=i; k<=j-1; k++) {
+            int temp = 1 + solve(s, i, k) + solve(s, k+1, j);
+            cuts = min(cuts, temp);
+        }
+
+        return t[i][j] = cuts;
+    }
+
+    int minCut(string s) {
+        int n = s.size();
+        //t[n+1][n+1] // O(n^2 * n) ~ O(n^3)
+        memset(t, -1, sizeof(t));
+
+        return solve(s, 0, n-1);
+    }
+};
