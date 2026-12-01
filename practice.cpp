@@ -4778,8 +4778,54 @@ public: // rec + memo
     int minCut(string s) {
         int n = s.size();
         //t[n+1][n+1] // O(n^2 * n) ~ O(n^3)
-        memset(t, -1, sizeof(t));
+        // memset(t, -1, sizeof(t));
 
         return solve(s, 0, n-1);
+    }
+};
+
+class Solution {
+public:
+    int minCut(string s) { //optimize bottom up code
+        int n =s.length();
+
+        /// Blue print code use
+        vector<vector<bool>> t(n, vector<bool> (n, false));
+        //t[i][j] = true/false (s[i...j] ubstring is a palindrome or not)
+
+        for(int i=0; i<n; i++) {  // Length = 1 substring (diagonal is always true)
+            t[i][i] = true;
+        }
+
+        for(int L=2; L<=n; L++) { //Length >= 2
+            for(int i=0; i<n-L+1; i++) {
+                int j = i+L-1;
+                if(s[i] == s[j]) {
+                    if(L == 2) {  //string size 2 only  like "ac"
+                        t[i][j] = true;
+                    } else {
+                        t[i][j] = t[i+1][j-1];
+                    }
+                }
+            }
+        }
+
+        vector<int> dp(n);
+        // dp[i] = min cuts required to cut a string s[0...i] into palindrome
+
+        for(int i=0; i<n; i++) {
+            if(t[0][i] == true) { // s[0....i] is a palindrome
+                dp[i] = 0; // no cuts required
+            } else {
+                dp[i] = INT_MAX;
+                for(int k = 0; k < i; k++) {
+                    if(t[k+1][i] == true && (1 + dp[k]) < dp[i]) {
+                        dp[i] = 1 + dp[k];
+                    }
+                }
+            }
+        }
+
+        return dp[n-1]; // s[0....n-1] //entire string min cuts required to splitit into palindrome only
     }
 };
