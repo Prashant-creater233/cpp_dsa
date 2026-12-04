@@ -5082,3 +5082,49 @@ public:
         return c1 + c2 + c3;
     }
 };
+
+//leetcode 494
+
+class Solution {
+public:
+    int t[21][1001];
+
+    int countSubsetSum(int n, int sum, vector<int>& nums) {
+        if(n == 0) {
+            return (sum == 0) ? 1 : 0;
+        }
+
+        if(t[n][sum] != -1) {
+            return t[n][sum];
+        }
+
+        int skip = countSubsetSum(n-1, sum, nums);
+
+        int take = 0;
+        if(nums[n-1] <= sum) {
+            take = countSubsetSum(n-1, sum - nums[n-1], nums);
+        }
+
+        return t[n][sum] = take + skip;
+    }
+
+    int findTargetSumWays(vector<int>& nums, int target) {
+        int n = nums.size();
+        // memset(t, -1, sizeof(t));
+        
+        int sum = 0;
+
+        target = abs(target);
+        for(int &x : nums) {
+            sum += x;
+        }
+
+        if(((sum + target) % 2) != 0) {
+            return 0;
+        }
+
+        int s1 = (sum + target)/2; // now find the count of subsets having sum = s1
+
+        return countSubsetSum(n, s1, nums);
+    }
+};
