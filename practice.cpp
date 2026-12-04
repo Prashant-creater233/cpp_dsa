@@ -5172,3 +5172,46 @@ public:
         return prev[s];
     }
 };
+
+class Solution {
+public:
+    int t[201][10001]; // rec + memoization
+    bool subsetSum(int n, int s, vector<int>& nums) {
+        if(s == 0) {
+            return true;
+        }
+
+        if(n == 0) {
+            return false;
+        }
+
+        if(t[n][s] != -1) {
+            return t[n][s];
+        }
+
+        bool skip = subsetSum(n-1, s, nums);
+
+        bool take = false;
+        if(nums[n-1] <= s) {
+            take = subsetSum(n-1, s - nums[n-1], nums);
+        }
+
+        return t[n][s] = (take || skip);
+    }
+
+    bool canPartition(vector<int>& nums) {
+        int n = nums.size();
+        // memset(t, -1, sizeof(t));
+
+        int sum = 0;
+        for(int i=0; i<n; i++) {
+            sum += nums[i];
+        }
+
+        if((sum % 2) != 0) {
+            return false;
+        }
+
+        return subsetSum(n, sum/2, nums);
+    }
+};
