@@ -5128,3 +5128,47 @@ public:
         return countSubsetSum(n, s1, nums);
     }
 };
+
+//leetcode 416
+
+class Solution {
+public:
+    bool canPartition(vector<int>& nums) {
+        int n = nums.size();
+
+        int sum = 0;
+        for(int i=0; i<n; i++) {
+            sum += nums[i];
+        }
+
+        if((sum % 2) != 0) {
+            return false;
+        }
+
+        int s = sum/2;
+
+        vector<bool> prev(s+1, false); // t[i-1]
+        vector<bool> curr(s+1, false); // t[i]
+        
+        
+        prev[0] = true;
+        curr[0] = true;
+        
+        
+        for(int i=1; i<n+1; i++) {
+            for(int j=1; j<s+1; j++) {
+                bool skip = prev[j];
+                
+                bool take = false;
+                if(nums[i-1] <= j) {
+                    take = prev[j-nums[i-1]];
+                }
+                
+                curr[j] = (take || skip);
+            }
+            prev = curr;
+        }
+
+        return prev[s];
+    }
+};
