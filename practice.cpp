@@ -5434,3 +5434,22 @@ public:
         return score + ones;
     }
 };
+
+//leetcode 2706
+
+class Solution {
+public:
+    int buyChoco(vector<int>& nums, int money) { //TC = O(nlog(n))
+        int n = nums.size();
+        
+        sort(begin(nums), end(nums));
+
+        int cost = nums[0] + nums[1];
+
+        if(cost <= money) {
+            return money - cost;
+        }
+
+        return money;
+    }
+};
