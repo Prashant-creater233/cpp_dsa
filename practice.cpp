@@ -5453,3 +5453,31 @@ public:
         return money;
     }
 };
+
+
+// 
+class Solution {
+public:
+    int buyChoco(vector<int>& nums, int money) { //TC = O(n)
+        int n = nums.size();
+        int first = INT_MAX;
+        int second = INT_MAX;
+
+        for(int num : nums) {
+            if(num < first) {
+                second = first;
+                first = num;
+            } else {
+                second = min(second, num);
+            }
+        }
+
+        int cost = first + second;
+
+        if( cost <= money ) {
+            return money - cost;
+        }
+
+        return money;
+    }
+};
