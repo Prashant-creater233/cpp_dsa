@@ -220,3 +220,32 @@ int main(){
 //     c1.draw();
 //     return 0;
 // }
+
+// leetcode 1422
+class Solution {
+public:
+    int maxScore(string s) { //T = O(n)  (better) ( in 1 pass)
+        int n = s.size();
+
+        int score = INT_MIN;
+
+        int zeros = 0;
+        int ones = 0;
+
+        for(int i=0; i<n-1; i++) {
+            if(s[i] == '0') {
+                zeros++;
+            } else {
+                ones++;
+            }
+
+            score = max(score, (zeros - ones) );
+        }
+
+        if(s[n-1] == '1') {
+            ones++;
+        }
+
+        return score + ones;
+    }
+};
