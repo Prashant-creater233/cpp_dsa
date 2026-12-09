@@ -313,3 +313,40 @@ public:
         return result;
     }
 };
+
+
+class Solution {
+public:
+    bool isPathCrossing(string s) {
+        // unordered_set<string> st;
+        int n = s.size();
+
+        int x = 0;
+        int y = 0;
+
+        string key = to_string(x) + "_" + to_string(y);
+        // st.insert(key);
+
+        for(int i=0; i<n; i++) {
+            if(s[i] == 'E') {
+                x++;
+            } else if(s[i] == 'W') {
+                x--;
+            } else if(s[i] == 'N') {
+                y++;
+            } else {
+                y--;
+            }
+
+            key = to_string(x) + "_" + to_string(y);
+
+            // if(st.find(key) != st.end()) {
+            //     return true;
+            // }
+
+            // st.insert(key);
+        }
+
+        return false;
+    }
+};
