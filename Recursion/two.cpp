@@ -280,3 +280,36 @@ public:
         return result;
     }
 };
+
+class Solution {
+public:
+    int maxScore(string s) { //T = O(n)  (better)
+        int n = s.size();
+
+        int result = INT_MIN;
+        int totalOne = 0;
+
+        for(int i=0; i<n; i++) {
+            if(s[i] == '1') {
+                totalOne++;
+            }
+        }
+
+        int zeros = 0;
+        int ones = 0;
+
+        for(int i=0; i<n-1; i++) {
+            if(s[i] == '0') {
+                zeros++;
+            } else {
+                ones++;
+            }
+
+            int right_ones = totalOne - ones;
+
+            result = max(result, (zeros + right_ones) );
+        }
+
+        return result;
+    }
+};
