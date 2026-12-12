@@ -5540,3 +5540,13 @@ public:
         // return ((int)pow(2, 30) % n == 0);
     }
 };
+
+class Solution {
+public:
+    bool isPowerOfTwo(int n) {
+        if(n <= 0) return false;
+        if(n == 1) return true;
+        
+        return  n%2 == 0 && isPowerOfTwo(n/2); // by using recurion trust on recursion
+    }
+};
