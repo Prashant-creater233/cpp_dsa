@@ -5550,3 +5550,14 @@ public:
         return  n%2 == 0 && isPowerOfTwo(n/2); // by using recurion trust on recursion
     }
 };
+
+class Solution {
+public:
+    bool isPowerOfTwo(int n) {
+        if(n <= 0) return false;
+
+        int count = __builtin_popcount(n);
+
+        return count == 1;
+    }
+};
