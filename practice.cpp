@@ -5690,3 +5690,24 @@ public:
         return solve(s, 0, 0, t); // prev vaalue 0 because monotonic hona ke liya prev value 0 honi chaiya
     }
 };
+
+//leetccode 55
+
+class Solution {
+public:
+    bool canJump(vector<int>& nums) { //TC = O(n)
+        int n = nums.size();
+
+        int maxReachable = 0;
+
+        for(int i=0; i<n; i++) {
+            if(i > maxReachable) {
+                return false;
+            }
+
+            maxReachable = max(maxReachable, i + nums[i]);
+        }
+
+        return true;
+    }
+};
