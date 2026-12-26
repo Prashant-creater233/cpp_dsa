@@ -5600,3 +5600,49 @@ public:
         return ans;
     }
 };
+
+// lleetcode 926
+
+class Solution {
+public:
+    int n;
+    int t[100001][2];
+
+    int solve(string &s, int curr_index, int prev_val) { // Rec + Memo  TC = O(n)
+        if(curr_index >= n) {
+            return 0;
+        }
+
+        if(t[curr_index][prev_val] != -1) {
+            return t[curr_index][prev_val];
+        }
+
+        int flip = INT_MAX;
+        int no_flip = INT_MAX;
+
+        if(s[curr_index] == '0') {
+            if(prev_val == 0) {
+                flip = 1 + solve(s, curr_index+1, 1);
+                no_flip = solve(s, curr_index+1, 0);
+            } else { // prev_val == 1
+                flip = 1 + solve(s, curr_index+1, 1);
+            }
+        } else { // (s[curr_index] == '1')
+            if(prev_val == 0) {
+                flip = 1 + solve(s, curr_index+1, 0);
+                no_flip = solve(s, curr_index+1, 1);
+            } else { // prev_val == 1
+                no_flip = solve(s, curr_index+1, 1);
+            }
+        }
+
+        return t[curr_index][prev_val] = min(flip, no_flip);
+    }
+
+    int minFlipsMonoIncr(string s) {
+        n = s.size();
+        memset(t, -1, sizeof(t));
+
+        return solve(s, 0, 0); // prev vaalue 0 because monotonic hona ke liya prev value 0 honi chaiya
+    }
+};
