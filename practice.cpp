@@ -5933,3 +5933,74 @@ public:
         return t[0][n-1]; // LPS of whole string s[0..n-1]
     }
 };
+
+class Solution {
+public:
+    int m, n;
+    int apples[55][55];
+    int t[55][55][15];
+
+    int MOD = 1e9 + 7;
+
+    int solve(int i, int j, int k) {
+
+        if(apples[i][j] < k) {
+            return 0;
+        }
+
+        if(k == 1) {
+            return 1;
+        }
+
+        if(t[i][j][k] != -1) {
+            return t[i][j][k];
+        }
+
+        int ans = 0;
+
+        // Horizontal cut
+        for(int h = i+1; h < m; h++) {
+
+            int upper_slice_apples = apples[i][j] - apples[h][j];
+
+            if(upper_slice_apples >= 1) {
+                ans = (ans + solve(h, j, k-1)) % MOD;
+            }
+        }
+
+        // Vertical cut
+        for(int v = j+1; v < n; v++) {
+
+            int left_slice_apples = apples[i][j] - apples[i][v];
+
+            if(left_slice_apples >= 1) {
+                ans = (ans + solve(i, v, k-1)) % MOD;
+            }
+        }
+
+        return t[i][j][k] = ans;
+    }
+
+    int ways(vector<string>& pizza, int k) {
+
+        m = pizza.size();
+        n = pizza[0].size();
+
+        // memset(apples, 0, sizeof(apples));
+
+        for(int i=m-1; i>=0; i--) {
+            for(int j=n-1; j>=0; j--) {
+                apples[i][j] = apples[i][j+1];
+
+                for(int l=i; l<m; l++) {
+                    if(pizza[l][j] == 'A') {
+                        apples[i][j] += 1;
+                    }
+                }
+            }
+        }
+        // memset(t, -1, sizeof(t));
+
+        return solve(0, 0, k);
+    }
+};
