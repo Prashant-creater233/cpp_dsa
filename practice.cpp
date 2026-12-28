@@ -6139,3 +6139,17 @@ public:
         return moves;
     }
 };
+
+class Solution {
+public:
+    int passThePillow(int n, int time) {
+        int fullRound = time/(n-1);
+        int timeLeft = time % (n-1);
+
+        if((fullRound % 2) == 0) { // evenround ha to means standing in 1st position
+            return timeLeft + 1;
+        }
+
+        return n - timeLeft; // oddround ha maeans standing in nth position
+    }
+};
