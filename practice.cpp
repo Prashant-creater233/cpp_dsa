@@ -6297,3 +6297,50 @@ class Solution {
         return false;
     }
 };
+
+
+class Solution {
+  public:
+    bool isBfsCycle(vector<vector<int>>& adj, int u, vector<bool> &visited, int parent) {
+        queue<pair<int,int>> q;
+        
+        q.push({u, parent});
+        visited[u] = true;
+        
+        while(!q.empty()) {
+            pair<int, int> P =q.front();
+            q.pop();
+            
+            int source = P.first;
+            int par = P.second;
+            
+            for(int &v : adj[source]) {
+                if(visited[v] == false) {
+                    visited[v] = true;
+                    q.push({v, source});
+                } else if(v != par) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+    
+    bool isCycle(vector<vector<int>>& adj) {
+        // Code here
+        int V = adj.size();
+        
+        vector<bool> visited(V, false);
+        
+        for(int i=0; i<V; i++) {
+            if(!visited[i]) {
+                if(isBfsCycle(adj, i, visited, -1)) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+};
