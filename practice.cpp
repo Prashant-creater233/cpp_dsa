@@ -6172,3 +6172,50 @@ public:
         return idx;
     }
 };
+
+
+// toplogical
+
+class Solution {
+  public:
+    vector<int> topoSort(vector<vector<int>>& adj) {
+        // code here
+        int V = adj.size();
+        // queue<int> q;
+        
+        vector<int> inDegree(V, 0);
+        
+        //1 calcute indegree
+        for(int u=0; u<V; u++) {
+            for(int &v : adj[u]) {
+                inDegree[v]++;
+            }
+        }
+        
+        // 2. Fill the queue, indegree with 0
+        for(int i=0; i<V; i++) {
+            if(inDegree[i] == 0) {
+                q.push(i);
+            }
+        }
+        
+        // 3. Simple BFS
+        vector<int> result;
+        
+        while(!q.empty()) {
+            int u = q.front();
+            result.push_back(u);
+            q.pop();
+            
+            for(int &v : adj[u]) {
+                inDegree[v]--;
+                
+                if(inDegree[v] == 0) {
+                    q.push(v);
+                }
+            }
+        }
+        
+        return result;
+    }
+};
