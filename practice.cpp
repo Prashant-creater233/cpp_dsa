@@ -6344,3 +6344,44 @@ class Solution {
         return false;
     }
 };
+
+
+class Solution {
+  public:
+    bool isDfsCycle(vector<vector<int>>& adj, int u, vector<bool> &visited, int parent) {
+        visited[u] = true;
+        
+        for(int &v : adj[u]) {
+            if(v == parent) {
+                continue;
+            }
+            
+            if(visited[v] == true) {
+                return true;
+            }
+             
+            if(isDfsCycle(adj, v, visited, u) == true) {
+                return true;
+            }
+        }
+        
+        return false;
+    }
+    
+    bool isCycle(vector<vector<int>>& adj) {
+        // Code here
+        int V = adj.size();
+        
+        vector<bool> visited(V, false);
+        
+        for(int i=0; i<V; i++) {
+            if(!visited[i]) {
+                if(isDfsCycle(adj, i, visited, -1)) {
+                    return true;
+                }
+            }
+        }
+        
+        return false;
+    }
+};
