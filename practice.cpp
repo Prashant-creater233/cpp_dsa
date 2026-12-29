@@ -5,6 +5,7 @@
 #include <map>
 #include <unordered_set>
 #include <stack>
+#include <queue>
 using namespace std;
 
 int main() {
@@ -6181,7 +6182,7 @@ class Solution {
     vector<int> topoSort(vector<vector<int>>& adj) {
         // code here
         int V = adj.size();
-        // queue<int> q;
+        queue<int> q;
         
         vector<int> inDegree(V, 0);
         
@@ -6214,6 +6215,46 @@ class Solution {
                     q.push(v);
                 }
             }
+        }
+        
+        return result;
+    }
+};
+
+
+class Solution {
+  public:
+    int DFS(vector<vector<int>>& adj, int u, vector<bool> &visited, stack<int> &s) {
+        visited[u] = true;
+        
+        //phele u->v v ko daloo 
+        for(int &v : adj[u]) {
+            if(!visited[v]) {
+                DFS(adj, v, visited, s);
+            }
+        }
+        
+        // ab u ko daloo
+        s.push(u);
+    }
+  
+    vector<int> topoSort(vector<vector<int>>& adj) {
+        // code here
+        int V = adj.size();
+        
+        vector<bool> visited(V, false);
+        stack<int> s;
+        
+        for(int i=0; i<V; i++) {
+            if(!visited[i]) {
+                DFS(adj, i, visited, s);
+            }
+        }
+        
+        vector<int> result;
+        while(!s.empty()) {
+            result.push_back(s.top());
+            s.pop();
         }
         
         return result;
