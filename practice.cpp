@@ -6475,3 +6475,24 @@ public:
         return solve(0); // solve("") starting length empty means 0;
     }
 };
+
+class Solution {
+public:
+    long long mostPoints(vector<vector<int>>& q) { // bottom up
+        int n = q.size();
+
+        if(n == 1) {
+            return q[0][0];
+        }
+
+        vector<long long> t(200001, 0);
+        //t[i] = max points gained by Qns from i to n-1
+        //return t[0] -> 0 to n-1
+
+        for(int i=n-1; i>=0; i--) {
+            t[i] = max((q[i][0] + t[i + q[i][1] +1]), t[i+1]);
+        }
+
+        return t[0];
+    }
+};
