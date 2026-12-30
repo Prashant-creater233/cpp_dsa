@@ -6551,3 +6551,35 @@ public:
         return prev[n];
     }
 };
+
+class Solution {
+public:
+    int m, n;
+    int solve(int i, int j, vector<int>& a1, vector<int>& a2, vector<vector<int>> &dp) {
+        if(i == m || j == n) {
+            return 0;
+        }
+
+        if(dp[i][j] != -1) {
+            return dp[i][j];
+        }
+
+        if(a1[i] == a2[j]) {
+            return dp[i][j] = 1 + solve(i+1, j+1, a1, a2, dp);
+        } else {
+            int oneC = solve(i+1, j, a1, a2, dp);
+            int twoC = solve(i, j+1, a1, a2, dp);
+
+            return dp[i][j] = max(oneC, twoC);
+        }
+    }
+
+    int maxUncrossedLines(vector<int>& nums1, vector<int>& nums2) {
+        m = nums1.size();
+        n = nums2.size();
+
+        vector<vector<int>> dp(m+1, vector<int> (n+1, -1));
+
+        return solve(0, 0, nums1, nums2, dp);
+    }
+};
