@@ -6433,3 +6433,45 @@ class Solution {
         return true;
     }
 };
+
+class Solution {
+public:
+    int Z, O;
+    int L, H;
+
+    const int M = 1e9+7;
+
+    int t[100001];
+
+    int solve(int l) {
+        if(l > H) {
+            return 0;
+        }
+
+        bool addOne = false;
+
+        if(l >= L && l <= H) {
+            addOne = true;
+        }
+
+        if(t[l] != -1) {
+            return t[l];
+        }
+
+        int append_zero = solve(l+Z);
+        int append_one = solve(l+O);
+        
+        return t[l] = (addOne + append_zero + append_one) % M;  // addOne == true so add 1 otherwise 0 add
+    }
+
+    int countGoodStrings(int low, int high, int zero, int one) {
+        L = low;
+        H = high;
+        Z = zero;
+        O = one;
+
+        // memset(t, -1, sizeof(t));
+
+        return solve(0); // solve("") starting length empty means 0;
+    }
+};
