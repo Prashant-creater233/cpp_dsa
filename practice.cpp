@@ -6496,3 +6496,33 @@ public:
         return t[0];
     }
 };
+
+
+class Solution {
+public:
+    int m;
+
+    long long t[200002];
+
+    long long solve(vector<vector<int>>& questions, int i) {
+        if(i >= m) {
+            return 0;
+        }
+
+        if(t[i] != -1) {
+            return t[i];
+        }
+
+        long long take = questions[i][0] + solve(questions, (questions[i][1] + i + 1));
+        long long not_take = solve(questions, i+1);
+
+        return t[i] = max(take, not_take);
+    }
+
+    long long mostPoints(vector<vector<int>>& questions) {
+        m = questions.size();
+        // memset(t, -1, sizeof(t));
+
+        return solve(questions, 0);
+    }
+};
