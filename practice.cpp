@@ -6769,3 +6769,69 @@ public:
         return components-1;  // components
     }
 };
+
+
+class Solution {
+public:
+    vector<int> parent;
+    vector<int> rank;
+
+    int find(int x) {
+        if(x == parent[x]) {
+            return x;
+        }
+
+        return parent[x] = find(parent[x]);
+    }
+
+    void Union(int x, int y) {
+        int parent_x = find(x);
+        int parent_y = find(y);
+
+        if(parent_x == parent_y) {
+            return;
+        }
+
+        if(rank[parent_x] > rank[parent_y]) {
+            parent[parent_y] = parent_x;
+        } else if(rank[parent_x] < rank[parent_y]) {
+            parent[parent_x] = parent_y;
+        } else {
+            parent[parent_x] = parent_y;
+            rank[parent_y] += 1;
+        }
+    }
+
+    bool equationsPossible(vector<string>& equations) { // by using DSU
+        parent.resize(26);
+        rank.resize(26, 0);
+
+        for(int i=0; i<26; i++) {
+            parent[i] = i;
+        }
+
+        //first do union of equal chars
+        for(string &s : equations) {
+            if(s[1] == '=') { // ex  a==b
+                Union(s[0]-'a', s[3]-'a'); // s[0] is a char to -'0' number me convert kiya
+            }
+        }
+
+        // find != waale cases and check validity
+        for(string &s : equations) {
+            char first = s[0]; // a
+            char second = s[3]; // b
+
+            if(s[1] == '!') { // ex a!=b
+                int parent_x = find(first-'a');
+                int parent_y = find(second-'a');
+
+                if(parent_x == parent_y) {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+};
