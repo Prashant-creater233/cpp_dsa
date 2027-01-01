@@ -6835,3 +6835,51 @@ public:
         return true;
     }
 };
+
+class Solution {
+public:
+    int n;
+
+    int solve(vector<int>& nums, vector<bool> &visited, int op, unordered_map<vector<bool>, int> &mp) { // recc + memo
+
+        if(mp.find(visited) != mp.end()) {
+            return mp[visited];
+        }
+
+        int maxScore = 0;
+
+        for(int i=0; i<=n-2; i++) {
+            if(visited[i] == true) continue;
+
+            for(int j=i+1; j<n; j++) {
+                if(visited[j] == true) continue;
+
+                // Mark visited
+                visited[i] = true;
+                visited[j] = true;
+
+                int currScore = op * __gcd(nums[i], nums[j]);
+
+                int remainScore = solve(nums, visited, op+1, mp);
+
+                maxScore = max(maxScore, (currScore + remainScore));
+
+                // backtracking
+                visited[i] = false;
+                visited[j] = false;
+            }
+        }
+
+        return mp[visited] = maxScore;
+    }
+
+    int maxScore(vector<int>& nums) {
+        n = nums.size();
+
+        unordered_map<vector<bool>, int> mp;
+
+        vector<bool> visited(n, false);
+
+        return solve(nums, visited, 1, mp); // operation 1 at starting
+    }
+};
