@@ -6638,3 +6638,75 @@ class Solution {
         return result;
     }
 };
+
+class Solution {
+public:
+    vector<int> parent;
+    vector<int> rank;
+
+    int find(int i) {
+        if(i == parent[i]) {
+            return i;
+        }
+
+        return parent[i] = find(parent[i]);
+    }
+
+    void Union(int x, int y) {
+        int parent_x = find(x);
+        int parent_y = find(y);
+
+        if(parent_x == parent_y) {
+            return;
+        }
+
+        if(rank[parent_x] > rank[parent_y]) {
+            parent[parent_y] = parent_x;
+        } else if(rank[parent_x] < rank[parent_y]) {
+            parent[parent_x] = parent_y;
+        } else {
+            parent[parent_x] = parent_y;
+            rank[parent_y]++;
+        }
+    }
+
+    long long countPairs(int n, vector<vector<int>>& edges) { // by using DSU
+        parent.resize(n);
+        rank.resize(n, 0);
+
+        for(int i=0; i<n; i++) {
+            parent[i] = i;
+        }
+
+        // step-2 -- making components
+        for(auto &vec : edges) {
+            int u = vec[0];
+            int v = vec[1];
+
+            Union(u, v);
+        }
+
+        // step-3 (map banalo for storing "parent(component)" -> size of component)
+        unordered_map<int, int> mp;
+
+        for(int i=0; i<n; i++) {
+            int parent = find(i); // parent/representative
+            mp[parent]++;
+        }
+
+        // step-4 find results from top
+
+        long long result = 0;
+        long long remainingNodes = n;
+
+        for(auto &it : mp) {
+            long long size = it.second;
+
+            result += (size) * (remainingNodes - size);
+
+            remainingNodes -= size;
+        }
+
+        return result;
+    }
+};
