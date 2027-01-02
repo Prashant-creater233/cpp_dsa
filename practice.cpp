@@ -6992,3 +6992,47 @@ public:
         return "Tie";
     }
 };
+
+class Solution {
+public:
+    int n;
+
+    int t[50001];
+
+    int solveForAlice(vector<int>& stones, int i) {
+        if(i >= n) {
+            return 0;
+        }
+
+        if(t[i] != -1) {
+            return t[i];
+        }
+
+        int result = stones[i] - solveForAlice(stones, i+1);
+
+        if(i+1 < n) {
+            result = max(result, stones[i] + stones[i+1] - solveForAlice(stones, i+2));
+        }
+
+        if(i+2 < n) {
+            result = max(result, stones[i] + stones[i+1] + stones[i+2] - solveForAlice(stones, i+3));
+        }
+
+        return t[i] = result;
+    }
+
+    string stoneGameIII(vector<int>& stones) { // Rec + Memo
+        n = stones.size();
+        // memset(t, -1, sizeof(t));
+
+        int diff = solveForAlice(stones, 0);  // 0-> because alice start from index 0
+
+        if(diff > 0) {
+            return "Alice";
+        } else if(diff < 0) {
+            return "Bob";
+        }
+
+        return "Tie";
+    }
+};
